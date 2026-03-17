@@ -1,0 +1,31 @@
+{
+  "name": "shortflow",
+  "version": "1.0.0",
+  "description": "Global hotkey manager to launch app groups with profiles",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0"
+  },
+  "build": {
+    "appId": "com.shortflow.app",
+    "productName": "shortflow",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/tray-icon.png",
+      "signingHashAlgorithms": null,
+      "sign": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

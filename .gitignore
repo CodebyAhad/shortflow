@@ -1,0 +1,20 @@
+node_modules/
+dist/
+out/
+release/
+.vscode/
+
+*.log
+npm-debug.log*
+
+.env
+.env.local
+
+# electron-builder cache
+.cache/
+buildResources/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

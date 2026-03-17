@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'">
+  <title>Shortcut Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Titlebar -->
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <img class="app-icon" src="../../../assets/favicon.ico" alt="Shortflow" />
+      <span class="app-name">Shortflow</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="tb-btn" id="btn-min" title="Minimize">─</button>
+      <button class="tb-btn" id="btn-max" title="Maximize">□</button>
+      <button class="tb-btn tb-close" id="btn-close" title="Hide to Tray">✕</button>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="layout">
+    <!-- Sidebar: Profiles -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span>Profiles</span>
+        <button class="icon-btn" id="btn-add-profile" title="New Profile">+</button>
+      </div>
+      <div id="profile-list" class="profile-list"></div>
+      <div class="sidebar-footer">
+        <button class="sidebar-settings-btn" id="btn-settings" title="Settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <div class="content-header">
+        <div>
+          <h1 id="active-profile-name">Loading...</h1>
+          <p id="shortcut-count" class="muted">0 shortcuts</p>
+        </div>
+        <button class="btn-primary" id="btn-add-shortcut">+ New Shortcut</button>
+      </div>
+
+      <div id="shortcut-grid" class="shortcut-grid"></div>
+
+      <div id="no-profiles" class="empty-state hidden">
+        <div class="empty-icon">📁</div>
+        <h3>Create your first profile</h3>
+        <p>Profiles keep your shortcuts organized by context—work, study, gaming, and more.</p>
+        <button class="btn-primary" id="btn-empty-add-profile">+ New Profile</button>
+      </div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">⌨️</div>
+        <h3>No shortcuts yet</h3>
+        <p>Create your first shortcut to start launching apps instantly.</p>
+        <button class="btn-primary" id="btn-empty-add">+ Add Shortcut</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Add/Edit Shortcut -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">New Shortcut</h2>
+        <button class="icon-btn" id="modal-close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-row">
+          <label>Shortcut Name</label>
+          <input type="text" id="sc-name" placeholder="e.g. Dev Setup" maxlength="40" />
+        </div>
+
+        <div class="form-row">
+          <label>Keybinding</label>
+          <div class="keybinding-recorder">
+            <div id="key-display" class="key-display" tabindex="0">Click to record...</div>
+            <button class="btn-ghost" id="key-clear">Clear</button>
+          </div>
+          <span id="key-conflict" class="error-text hidden"></span>
+        </div>
+
+        <div class="form-row">
+          <label>Apps to Launch</label>
+          <div id="app-list" class="app-list"></div>
+          <button class="btn-ghost add-app-btn" id="btn-add-app">+ Add App</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-ghost" id="modal-cancel">Cancel</button>
+        <button class="btn-primary" id="modal-save">Save Shortcut</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Profile -->
+  <div id="profile-modal-overlay" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>New Profile</h2>
+        <button class="icon-btn" id="profile-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label>Icon (emoji)</label>
+          <input type="text" id="profile-icon" placeholder="Emoji :)" maxlength="4" value="📁" />
+        </div>
+        <div class="form-row">
+          <label>Profile Name</label>
+          <input type="text" id="profile-name" placeholder="e.g. Work Mode" maxlength="30" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="profile-cancel">Cancel</button>
+        <button class="btn-primary" id="profile-save">Create Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
