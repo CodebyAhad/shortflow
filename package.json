@@ -16,10 +16,10 @@
   },
   "build": {
     "appId": "com.shortflow.app",
-    "productName": "shortflow",
+    "productName": "Shortflow",
     "win": {
       "target": "nsis",
-      "icon": "assets/tray-icon.png",
+      "icon": "assets/tray-icon.ico",
       "signingHashAlgorithms": null,
       "sign": null
     },

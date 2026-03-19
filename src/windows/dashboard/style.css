@@ -64,9 +64,9 @@ html, body {
   align-items: center;
   gap: 10px;
 }
-.app-icon { width: 20px; height: 20px; display: block; }
+.app-icon { width: 25px; height: 25px; display: block; }
 .app-name {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   letter-spacing: 0.3px;

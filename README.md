@@ -1,4 +1,4 @@
-# <img src="assets/favicon.ico" alt="Shortflow Logo" width="25" height="25"> Shortflow
+# <img src="assets/tray-icon.ico" alt="Shortflow Logo" width="25" height="23"> Shortflow
 
 A lightweight Windows desktop app that lets you assign global hotkeys to launch groups of apps instantly — organized by profiles.
 
@@ -69,8 +69,7 @@ shortflow/
 │       ├── dashboard/             ← Main UI
 │       └── settings/              ← Settings window
 ├── assets/
-│   ├── icon.svg
-│   └── tray-icon.png
+│   └── tray-icon.ico
 └── package.json
 ```
 

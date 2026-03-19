@@ -20,7 +20,7 @@ app.whenReady().then(() => {
     const settings = store.getSettings();
     if (settings.showNotifications) {
       new Notification({
-        title: '⚡ Shortcut Launcher',
+        title: 'Shortflow',
         body: `Launching "${shortcut.name}"...`,
         silent: false
       }).show();
@@ -48,7 +48,7 @@ app.on('will-quit', () => {
 });
 
 function createTray() {
-  const icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'tray-icon.png'));
+  const icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'tray-icon.ico'));
 
   tray = new Tray(icon);
   tray.setToolTip('Shortflow');
@@ -80,7 +80,7 @@ function updateTrayMenu() {
       }));
 
   const menu = Menu.buildFromTemplate([
-    { label: '⚡ Shortflow', enabled: false },
+    { label: 'Shortflow', enabled: false },
     { type: 'separator' },
     { label: 'Active Profile:', enabled: false },
     ...profileItems,
@@ -110,7 +110,7 @@ function createDashboard() {
       safeDialogs: true,
       preload: path.join(__dirname, 'src/preload.js')
     },
-    icon: path.join(__dirname, 'assets', 'tray-icon.png'),
+    icon: path.join(__dirname, 'assets', 'tray-icon.ico'),
     show: true
   });
 
